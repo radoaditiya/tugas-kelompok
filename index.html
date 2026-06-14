@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tugas kelompok</title>
+
+<style>
+
+  h3{
+  margin-top:15px;
+  color:#05fa2a;
+}
+
+ul{
+  margin-left:20px;
+  line-height:1.6;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#010000;
+  overflow-x:hidden;
+  color:white;
+}
+
+
+
+/* tombol */
+button{
+    padding:12px 25px;
+    font-size:24px;
+    border:none;
+    border-radius:8px;
+    background:#02fb17;
+    color:rgb(7, 7, 7);
+    cursor:pointer;
+}
+
+/* background popup */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(9, 9, 9, 0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+/* isi popup */
+.popup-content{
+    background:rgb(255, 255, 255);
+    color:black;
+    padding:10px;
+    width:550px;
+    border-radius:20px;
+    text-align:center;
+    animation:muncul 0.3s ease;
+}
+
+/* animasi */
+@keyframes muncul{
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* tombol close */
+.close{
+    float:right;
+    font-size:20px;
+    cursor:pointer;
+}
+/* LOADER */
+#loader{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:#0f2027;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.loader-circle{
+  width:80px;
+  height:80px;
+  border:6px solid #030303;
+  border-top:6px solid #f3f5f3;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+
+/* PARTICLE BACKGROUND */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+header h1{
+  font-size:45px;
+}
+
+.cursor{
+  display:inline-block;
+  width:3px;
+  background:rgb(242, 243, 242);
+  animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0;}
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px;
+  backdrop-filter:blur(10px);
+  background:rgb(6, 0, 0);
+  text-align:center;
+  z-index:1000;
+}
+
+nav a{
+  margin:0 15px;
+  color:rgb(3, 255, 61);
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#f6f7f2;
+}
+
+/* SECTION */
+section{
+  padding:100px 10%;
+  opacity:0;
+  transform:translateY(80px);
+  transition:1s;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* GLASS CARD */
+.card{
+  background:rgba(6, 6, 6, 0.95);
+  backdrop-filter:blur(15px);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(11, 252, 2, 0.5);
+  margin-bottom:30px;
+  transition:0.5s;
+  transform-style:preserve-3d;
+}
+
+.card:hover{
+  transform:rotateY(8deg) rotateX(5deg) scale(1.05);
+}
+
+/* CODE */
+pre{
+  background:#0b0b0b;
+  padding:20px;
+  border-radius:15px;
+  overflow-x:auto;
+  color:#fafafa;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="loader-circle"></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <a href="#keterangan">keterangan</a>
+  <a href="#entitas">entitas</a>
+  <a href="#Konsep OOP">konsep oop</a>
+  <a href="#penjelasan1">penjelasan1</a>
+  <a href="#sourecode full">sourecode full</a>
+</nav>
+
+<header>
+  <h1 id="typing"></h1><span class="cursor"></span>
+  <h2>kelompok 10</h2>
+  </h2>
+  <p>Nama: Rado Aditiya (251410012)</p> 
+  <p>Nama: wegi asez jaya putra (251410007)</p>
+</header>
+
+
+<section id="keterangan">
+  <div class="card">
+    <h2>Konsep OOP pada Sistem Pemesanan Tiket Kereta Api</h2>
+    <p>Object-Oriented Programming (OOP) digunakan untuk memodelkan objek-objek nyata dalam sistem pemesanan tiket kereta api menjadi class dan object. Setiap class memiliki atribut (data) dan method (perilaku).</p>
+  </div>
+</section>
+ 
+<section id="entitas">
+    <div class="card">
+        <h2> Entitas dalam Sistem Pemesanan Tiket Kereta Api </h2>
+        <p>1. Penumpang.</p>
+        <p>2. Kereta.</p>
+<p>3. Jadwal.</p>
+<p>4. Tiket.</p>
+<p>5. Pemesanan.</p>
+<p>6. Pembayaran.</p>
+    </div>
+</section>
+
+<section id="Konsep OOP">
+  <div class="card">
+    <h2>Konsep OOP yang Diterapkan</h2>
+    <h2>A. Encapsulation</h2>
+    <p>Data dan method dibungkus dalam satu class.</p>
+    
+    <pre><code>
+     class Penumpang {
+  String nama;
+  String nik;
+
+  Penumpang(this.nama, this.nik);
+}
+    </code></pre>
+    <p>Data nama dan nik berada dalam class Penumpang.</p>
+    
+   <h2>B. Inheritance</h2>
+   <p>Class anak mewarisi sifat class induk.</p>
+   <pre><code>
+    class Pengguna {
+  String nama;
+
+  Pengguna(this.nama);
+}
+
+class Penumpang extends Pengguna {
+  String nik;
+
+  Penumpang(String nama, this.nik) : super(nama);
+}
+   </code></pre>
+   <p>Penumpang mewarisi atribut nama dari Pengguna.</p>
+   <h2>C. Polymorphism</h2>
+   <p>Method yang sama memiliki perilaku berbeda.</p>
+   <pre><code>
+    class Pembayaran {
+  void prosesPembayaran() {
+    print("Pembayaran diproses");
+  }
+}
+
+class TransferBank extends Pembayaran {
+  @override
+  void prosesPembayaran() {
+    print("Pembayaran melalui Transfer Bank");
+  }
+}
+   </code></pre>
+   <h2>D. Abstraction</h2>
+   <p>Menyembunyikan detail implementasi.</p>
+   <pre><code>
+    abstract class Pembayaran {
+  void prosesPembayaran();
+}
+   </code></pre>
+  </div>
+</section>
+
+<section id="penjelasan1">
+  <div class="card">
+    <h2>Class Penumpang</h2>
+    <div>Konsep: Menyimpan data pelanggan yang memesan tiket.</div>
+    <h2>Atribut:</h2>
+    <p>id (int): id penumpang </p>
+    <p>nama (string): nama penumpang</p>
+    <p>nik (string): nomor identitas</p>
+    <h2>Method</h2>
+    <p>tampilkan(): menampilkan data penumpang</p>
+    <button onclick="bukaApp('popup1')">Run Code</button>
+    <div id="popup1" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup1')">✖</span>
+
+    <iframe src="https://dartpad.dev/embed-inline.html?id=d33e77a5726f59695387031f3d4748f8&run=true"
+    width="100%"
+     height="400"
+     loading="lazy">
+    </iframe>
+  </div>
+</div>
+    <pre><code>
+class Penumpang {
+  int id;
+  String nama;
+  String nik;
+
+  // Constructor
+  Penumpang(this.id, this.nama, this.nik);
+
+  // Method untuk menampilkan informasi penumpang
+  void tampilInfo() {
+    print("ID Penumpang : $id");
+    print("Nama         : $nama");
+    print("NIK          : $nik");
+  }
+}
+
+void main() {
+  // Membuat objek Penumpang
+  Penumpang penumpang1 = Penumpang(
+    1,
+    "Budi Santoso",
+    "3276012345678901",
+  );
+
+  // Memanggil method tampilInfo()
+  penumpang1.tampilInfo();
+}      
+</code></pre>
+</section>
+
+<section id="penjelasan2">
+  <div class="card">
+    <h2>Class Kereta</h2>
+    <div>Konsep: menyimpan informasi kereta.</div>
+    <h2>Atribut:</h2>
+    <p>kode kereta (string) </p>
+    <p>namakereta (string)</p>
+    <p>kapasitas (string):</p>
+    <h2>Method</h2>
+    <p>tampilkankereta(): menampilkan data kereta</p>
+    <button onclick="bukaApp('popup2')">Run Code</button>
+    <div id="popup2" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup2')">✖</span>
+
+    <iframe src="https://dartpad.dev/embed-inline.html?id=abf8fccb9b351411629001d01085a4dd&run=true"
+    width="100%"
+     height="400"
+     loading="lazy">
+    </iframe>
+  </div>
+</div>
+    <pre><code>
+class Kereta {
+  String kodeKereta;
+  String namaKereta;
+  int kapasitas;
+
+  Kereta(this.kodeKereta, this.namaKereta, this.kapasitas);
+
+  void tampilKereta() {
+    print("Kode Kereta : $kodeKereta");
+    print("Nama Kereta : $namaKereta");
+    print("Kapasitas   : $kapasitas");
+  }
+}
+
+void main() {
+  Kereta kereta = Kereta("KA001", "Sriwijaya Express", 500);
+
+  kereta.tampilKereta();
+}      
+</code></pre>
+</section>
+
+<section id="penjelasan3">
+  <div class="card">
+    <h2>Class jadwal</h2>
+    <div>Konsep: menyimpan jadwal perjalanan kereta.</div>
+    <h2>Atribut:</h2>
+    <p>asal (string) </p>
+    <p>tujuan (string)</p>
+    <p>tanggal (string)</p>
+    <p>jam (string)</p>
+    <h2>Method</h2>
+    <p>tampilkanjadwal(): menampilkan jadwal</p>
+    <button onclick="bukaApp('popup3')">Run Code</button>
+    <div id="popup3" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup3')">✖</span>
+
+    <iframe src="https://dartpad.dev/embed-inline.html?id=ac309f7769c04b54c2b0276d987b3c4b&run=true"
+    width="100%"
+     height="400"
+     loading="lazy">
+    </iframe>
+  </div>
+</div>
+    <pre><code>
+class Jadwal {
+  String asal;
+  String tujuan;
+  String tanggal;
+  String jam;
+
+  Jadwal(this.asal, this.tujuan, this.tanggal, this.jam);
+
+  void tampilJadwal() {
+    print("Asal      : $asal");
+    print("Tujuan    : $tujuan");
+    print("Tanggal   : $tanggal");
+    print("Jam       : $jam");
+  }
+}
+
+void main() {
+  Jadwal jadwal =
+      Jadwal("Palembang", "Lampung", "20-06-2026", "08:00");
+
+  jadwal.tampilJadwal();
+}      
+</code></pre>
+</section>
+
+<section id="penjelasan4">
+  <div class="card">
+    <h2>Class tiket</h2>
+    <div>Konsep: mereprentasikan tiket yang dibeli.</div>
+    <h2>Atribut:</h2>
+    <p>nomortiket (string) </p>
+    <p>harga (double)</p>
+    <p>kereta (kereta)</p>
+    <p>jadwal(jadwal)</p>
+    <h2>Method</h2>
+    <p>tampilkantiket(): menampilkan tiket</p>
+    <button onclick="bukaApp('popup4')">Run Code</button>
+    <div id="popup4" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup4')">✖</span>
+
+    <iframe src="https://dartpad.dev/embed-inline.html?id=6d293d5a0ab4909d163367afdf553098&run=true"
+    width="100%"
+     height="400"
+     loading="lazy">
+    </iframe>
+  </div>
+</div>
+    <pre><code>
+class Kereta {
+  String kodeKereta;
+  String namaKereta;
+  int kapasitas;
+
+  Kereta(this.kodeKereta, this.namaKereta, this.kapasitas);
+}
+
+class Jadwal {
+  String asal;
+  String tujuan;
+  String tanggal;
+  String jam;
+
+  Jadwal(this.asal, this.tujuan, this.tanggal, this.jam);
+}
+
+class Tiket {
+  String nomorTiket;
+  double harga;
+  Kereta kereta;
+  Jadwal jadwal;
+
+  Tiket(this.nomorTiket, this.harga, this.kereta, this.jadwal);
+
+  void tampilTiket() {
+    print("Nomor Tiket : $nomorTiket");
+    print("Harga       : Rp$harga");
+    print("Kereta      : ${kereta.namaKereta}");
+    print("Rute        : ${jadwal.asal} - ${jadwal.tujuan}");
+    print("Tanggal     : ${jadwal.tanggal}");
+    print("Jam         : ${jadwal.jam}");
+  }
+}
+
+void main() {
+  Kereta kereta =
+      Kereta("KA001", "Sriwijaya Express", 500);
+
+  Jadwal jadwal =
+      Jadwal("Palembang", "Lampung", "20-06-2026", "08:00");
+
+  Tiket tiket =
+      Tiket("TKT001", 150000, kereta, jadwal);
+
+  tiket.tampilTiket();
+}      
+</code></pre>
+</section>
+
+<section id="penjelasan5">
+  <div class="card">
+    <h2>Class pemesanan</h2>
+    <div>Konsep: Menghubungkan penumpang dengan tiket yang dipesan.</div>
+    <h2>Atribut:</h2>
+    <p>kodepemesanan (string) </p>
+    <p>penumpang (penumpang)</p>
+    <p>tiket (tiket)</p>
+    <h2>Method</h2>
+    <p>tampilkanpemesanan(): menampilkan detail pemesanan</p>
+    <button onclick="bukaApp('popup5')">Run Code</button>
+    <div id="popup5" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup5')">✖</span>
+
+    <iframe src="https://dartpad.dev/embed-inline.html?id=66f926a422dc5211b730e1d940bc420e&run=true"
+    width="100%"
+     height="400"
+     loading="lazy">
+    </iframe>
+  </div>
+</div>
+    <pre><code>
+class Penumpang {
+  int id;
+  String nama;
+  String nik;
+
+  Penumpang(this.id, this.nama, this.nik);
+}
+
+class Kereta {
+  String kodeKereta;
+  String namaKereta;
+  int kapasitas;
+
+  Kereta(this.kodeKereta, this.namaKereta, this.kapasitas);
+}
+
+class Jadwal {
+  String asal;
+  String tujuan;
+  String tanggal;
+  String jam;
+
+  Jadwal(this.asal, this.tujuan, this.tanggal, this.jam);
+}
+
+class Tiket {
+  String nomorTiket;
+  double harga;
+  Kereta kereta;
+  Jadwal jadwal;
+
+  Tiket(this.nomorTiket, this.harga, this.kereta, this.jadwal);
+}
+
+class Pemesanan {
+  String kodePemesanan;
+  Penumpang penumpang;
+  Tiket tiket;
+
+  Pemesanan(this.kodePemesanan, this.penumpang, this.tiket);
+
+  void tampilPemesanan() {
+    print("Kode Pemesanan : $kodePemesanan");
+    print("Nama Penumpang : ${penumpang.nama}");
+    print("Nomor Tiket    : ${tiket.nomorTiket}");
+    print("Kereta         : ${tiket.kereta.namaKereta}");
+    print("Rute           : ${tiket.jadwal.asal} - ${tiket.jadwal.tujuan}");
+    print("Tanggal        : ${tiket.jadwal.tanggal}");
+    print("Jam            : ${tiket.jadwal.jam}");
+    print("Total Harga    : Rp${tiket.harga}");
+  }
+}
+
+void main() {
+  Penumpang penumpang =
+      Penumpang(1, "Budi Santoso", "1671010101010001");
+
+  Kereta kereta =
+      Kereta("KA001", "Sriwijaya Express", 500);
+
+  Jadwal jadwal =
+      Jadwal("Palembang", "Lampung", "20-06-2026", "08:00");
+
+  Tiket tiket =
+      Tiket("TKT001", 150000, kereta, jadwal);
+
+  Pemesanan pemesanan =
+      Pemesanan("ORD001", penumpang, tiket);
+
+  pemesanan.tampilPemesanan();
+}      
+</code></pre>
+</section>
+
+<section id="penjelasan6">
+  <div class="card">
+    <h2>Class pembayaran</h2>
+    <div>Konsep: Class abstrak untuk berbagai metode pembayaran.</div>
+    <h2>Atribut:</h2>
+    <p>tidak ada</p>
+    <h2>Method</h2>
+    <p>tampilkanpembayaran(): Harus diimplementasikan subclass</p>
+    <button onclick="bukaApp('popup6')">Run Code</button>
+    <div id="popup6" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup6')">✖</span>
+
+    <iframe src="https://dartpad.dev/embed-inline.html?id=33b96068d71730864e8c083a5e510a66&run=true"
+    width="100%"
+     height="400"
+     loading="lazy">
+    </iframe>
+  </div>
+</div>
+    <pre><code>
+class Pembayaran {
+  String metodePembayaran;
+  double jumlahBayar;
+  String status;
+
+  Pembayaran(
+      this.metodePembayaran,
+      this.jumlahBayar,
+      this.status);
+
+  void prosesPembayaran() {
+    print("Pembayaran berhasil diproses.");
+  }
+
+  void tampilPembayaran() {
+    print("Metode Pembayaran : $metodePembayaran");
+    print("Jumlah Bayar      : Rp$jumlahBayar");
+    print("Status            : $status");
+  }
+}
+
+void main() {
+  Pembayaran pembayaran =
+      Pembayaran("Transfer Bank", 150000, "Lunas");
+
+  pembayaran.prosesPembayaran();
+  pembayaran.tampilPembayaran();
+}      
+</code></pre>
+</section>
+
+<section id="penjelasan7">
+  <div class="card">
+    <h2>Class transferbank</h2>
+    <div>Konsep: turunan dari pembayaran.</div>
+    <h2>Atribut:</h2>
+    <p>namabank (string)</p>
+    <h2>Method</h2>
+    <p>prosespembayaran(): memproses transfer bank</p>
+    <button onclick="bukaApp('popup7')">Run Code</button>
+    <div id="popup7" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup7')">✖</span>
+
+    <iframe src="https://dartpad.dev/embed-inline.html?id=3b39f874a6ff8485a5ec462df40e5ac5&run=true"
+    width="100%"
+     height="400"
+     loading="lazy">
+    </iframe>
+  </div>
+</div>
+    <pre><code>
+abstract class Pembayaran {
+  void prosesPembayaran();
+}
+
+class TransferBank extends Pembayaran {
+  String namaBank;
+
+  TransferBank(this.namaBank);
+
+  @override
+  void prosesPembayaran() {
+    print("Pembayaran melalui $namaBank berhasil.");
+  }
+}
+
+void main() {
+  Pembayaran pembayaran =
+      TransferBank("BRI");
+
+  pembayaran.prosesPembayaran();
+}      
+</code></pre>
+</section>
+
+<section id="sourecode full">
+  <div class="card">
+    <h2>sourecode full</h2>
+    <button onclick="bukaApp('popup8')">Run Code</button>
+    <div id="popup8" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup8')">✖</span>
+
+    <iframe src="https://dartpad.dev/embed-inline.html?id=2943639f74a4d595d03187add933368a&run=true"
+    width="100%"
+     height="400"
+     loading="lazy">
+    </iframe>
+  </div>
+</div>
+    <pre><code>
+// Class abstrak Pembayaran
+abstract class Pembayaran {
+  void prosesPembayaran();
+}
+
+// Class TransferBank (Inheritance)
+class TransferBank extends Pembayaran {
+  String namaBank;
+
+  TransferBank(this.namaBank);
+
+  @override
+  void prosesPembayaran() {
+    print("\n=== PEMBAYARAN ===");
+    print("Pembayaran melalui $namaBank berhasil.");
+  }
+}
+
+// Class Penumpang
+class Penumpang {
+  int id;
+  String nama;
+  String nik;
+
+  Penumpang(this.id, this.nama, this.nik);
+
+  void tampilInfo() {
+    print("=== DATA PENUMPANG ===");
+    print("ID        : $id");
+    print("Nama      : $nama");
+    print("NIK       : $nik");
+  }
+}
+
+// Class Kereta
+class Kereta {
+  String kodeKereta;
+  String namaKereta;
+  int kapasitas;
+
+  Kereta(this.kodeKereta, this.namaKereta, this.kapasitas);
+
+  void tampilKereta() {
+    print("\n=== DATA KERETA ===");
+    print("Kode      : $kodeKereta");
+    print("Nama      : $namaKereta");
+    print("Kapasitas : $kapasitas");
+  }
+}
+
+// Class Jadwal
+class Jadwal {
+  String asal;
+  String tujuan;
+  String tanggal;
+  String jam;
+
+  Jadwal(this.asal, this.tujuan, this.tanggal, this.jam);
+
+  void tampilJadwal() {
+    print("\n=== JADWAL PERJALANAN ===");
+    print("Asal      : $asal");
+    print("Tujuan    : $tujuan");
+    print("Tanggal   : $tanggal");
+    print("Jam       : $jam");
+  }
+}
+
+// Class Tiket
+class Tiket {
+  String nomorTiket;
+  double harga;
+  Kereta kereta;
+  Jadwal jadwal;
+
+  Tiket(this.nomorTiket, this.harga, this.kereta, this.jadwal);
+
+  void tampilTiket() {
+    print("\n=== DATA TIKET ===");
+    print("Nomor Tiket : $nomorTiket");
+    print("Harga       : Rp$harga");
+    print("Kereta      : ${kereta.namaKereta}");
+    print("Rute        : ${jadwal.asal} - ${jadwal.tujuan}");
+    print("Tanggal     : ${jadwal.tanggal}");
+    print("Jam         : ${jadwal.jam}");
+  }
+}
+
+// Class Pemesanan
+class Pemesanan {
+  String kodePemesanan;
+  Penumpang penumpang;
+  Tiket tiket;
+
+  Pemesanan(this.kodePemesanan, this.penumpang, this.tiket);
+
+  void tampilPemesanan() {
+    print("\n=== DETAIL PEMESANAN ===");
+    print("Kode Pemesanan : $kodePemesanan");
+    print("Nama Penumpang : ${penumpang.nama}");
+    print("Nomor Tiket    : ${tiket.nomorTiket}");
+    print("Kereta         : ${tiket.kereta.namaKereta}");
+    print("Rute           : ${tiket.jadwal.asal} - ${tiket.jadwal.tujuan}");
+    print("Tanggal        : ${tiket.jadwal.tanggal}");
+    print("Jam            : ${tiket.jadwal.jam}");
+    print("Total Harga    : Rp${tiket.harga}");
+  }
+}
+
+void main() {
+  // Membuat objek Penumpang
+  Penumpang penumpang =
+      Penumpang(1, "Budi Santoso", "1671010101010001");
+
+  // Membuat objek Kereta
+  Kereta kereta =
+      Kereta("KA001", "Sriwijaya Express", 500);
+
+  // Membuat objek Jadwal
+  Jadwal jadwal =
+      Jadwal("Palembang", "Lampung", "20-06-2026", "08:00");
+
+  // Membuat objek Tiket
+  Tiket tiket =
+      Tiket("TKT001", 150000, kereta, jadwal);
+
+  // Membuat objek Pemesanan
+  Pemesanan pemesanan =
+      Pemesanan("ORD001", penumpang, tiket);
+
+  // Membuat objek Pembayaran
+  TransferBank pembayaran =
+      TransferBank("BRI");
+
+  // Menampilkan seluruh informasi
+  penumpang.tampilInfo();
+  kereta.tampilKereta();
+  jadwal.tampilJadwal();
+  tiket.tampilTiket();
+  pemesanan.tampilPemesanan();
+  pembayaran.prosesPembayaran();
+}      
+</code></pre>
+</section>
+
+<footer>
+  &copy; 2026 Tugas OOP Dart
+</footer>
+
+
+
+<script>
+// LOADER
+document.addEventListener("DOMContentLoaded", function(){
+  document.getElementById("loader").style.display = "none";
+});
+
+// TYPING EFFECT
+const text="sistem pemesanan tiket kereta api";
+let i=0;
+function typing(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typing,50);
+  }
+}
+typing();
+
+// SCROLL REVEAL
+window.addEventListener("scroll",()=>{
+  document.querySelectorAll("section").forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight-100){
+      sec.classList.add("show");
+    }
+  });
+});
+
+
+
+// PARTICLE BACKGROUND
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<30;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*3+1,
+    dx:Math.random()-0.5,
+    dy:Math.random()-0.5
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00ff00";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.x+=p.dx;
+    p.y+=p.dy;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener("resize", ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+function bukaApp(id){
+document.getElementById(id).style.display="flex";
+}
+
+function tutupApp(id){
+document.getElementById(id).style.display="none";
+}
+
+window.onclick = function(event) {
+  document.querySelectorAll(".popup").forEach(popup=>{
+    if(event.target == popup){
+      popup.style.display="none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
